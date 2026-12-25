@@ -76,7 +76,7 @@ final readonly class ViewDecisionService implements ViewDecisionServiceInterface
     private function normalizedBotActorValues(): array
     {
         return array_values(array_unique(array_map(
-            static fn (string $value): string => strtolower($value),
+            static fn (string $value): string => strtolower(trim($value)),
             array_filter($this->botActorValues, static fn (mixed $value): bool => \is_string($value) && '' !== trim($value)),
         )));
     }
