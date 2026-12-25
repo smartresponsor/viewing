@@ -97,4 +97,17 @@ final class ViewDecisionServiceTest extends TestCase
         );
         self::assertSame('actor_type_forces_json', $bot->reasons[0]);
     }
+
+    public function testPaddedBotActorConfigurationMatchesTheNormalizedActor(): void
+    {
+        $service = new ViewDecisionService([' BOT ', '']);
+
+        $decision = $service->decide(
+            new ViewPayload('vendor', 'show'),
+            new ViewRequestContext('/vendor/1', 'GET', 'vendor_show', 'html', 'bot'),
+        );
+
+        self::assertSame(ViewDecision::MODE_JSON, $decision->mode);
+        self::assertSame('actor_type_forces_json', $decision->reasons[0]);
+    }
 }
